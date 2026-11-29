@@ -13,8 +13,8 @@
     --ink: #0f172a;
     --body: #334155;
     --muted: #64748b;
-    --accent: #ea580c;
-    --accent-hover: #c2410c;
+    --accent: #ca8a04;
+    --accent-hover: #a16207;
     --ok-bg: #ecfdf5;
     --ok-bd: #34d399;
     --ok-ink: #065f46;
@@ -29,8 +29,8 @@
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #fff7ed;
-    background-image: radial-gradient(rgba(124, 45, 18, 0.085) 1.25px, transparent 1.25px);
+    background-color: #fefce8;
+    background-image: radial-gradient(rgba(133, 77, 14, 0.09) 1.25px, transparent 1.25px);
     background-size: 20px 20px;
     background-attachment: fixed;
     color: var(--ink);
@@ -82,10 +82,10 @@
     }
   }
 
-  /* Signature CAD Micro-Grid Technical Surface (Crimson / Burnt Orange Theme) */
+  /* Signature CAD Micro-Grid Technical Surface (Aviation Yellow / Gold Theme) */
   .textured-surface,
   header {
-    background-color: #7c2d12 !important;
+    background-color: #854d0e !important;
     background-image: 
       radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 75%),
       linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
@@ -117,8 +117,8 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: #dc2626;
-    color: #ffffff;
+    background: #facc15;
+    color: #1c1917;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -139,7 +139,7 @@
   .deck-subtitle {
     font-size: 11.5px;
     font-weight: 500;
-    color: #fed7aa;
+    color: #fef08a;
     margin-top: 2px;
     white-space: nowrap;
     overflow: hidden;
@@ -151,9 +151,9 @@
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    background: rgba(234, 88, 12, 0.22);
-    color: #fdba74;
-    border: 1px solid rgba(251, 146, 60, 0.45);
+    background: rgba(250, 204, 21, 0.22);
+    color: #fde047;
+    border: 1px solid rgba(250, 204, 21, 0.45);
     padding: 2px 7px;
     border-radius: 6px;
   }
@@ -162,8 +162,8 @@
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    background: #dc2626;
-    color: #ffffff;
+    background: #facc15;
+    color: #1c1917;
     padding: 2px 8px;
     border-radius: 9999px;
     white-space: nowrap;
@@ -180,22 +180,22 @@
     font-weight: 700;
     padding: 5px 10px;
     border-radius: 7px;
-    background: rgba(67, 20, 7, 0.9);
+    background: rgba(66, 32, 6, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #fdba74;
+    color: #fde047;
   }
   .deck-counter {
     font-size: 11.5px;
     font-weight: 600;
     color: #ffffff;
-    background: #431407;
+    background: #422006;
     border: 1px solid rgba(0, 0, 0, 0.45);
     padding: 5px 10px;
     border-radius: 7px;
   }
   .deck-nav-btn {
-    background: #431407;
-    color: #ffedd5;
+    background: #422006;
+    color: #fef9c3;
     border: 1px solid rgba(0, 0, 0, 0.45);
     border-radius: 8px;
     padding: 6px 12px;
@@ -205,15 +205,16 @@
     transition: background-color 0.15s ease, opacity 0.15s ease;
   }
   .deck-nav-btn:hover:not(:disabled) {
-    background: #290c04;
+    background: #2d1604;
   }
   .deck-nav-btn.primary {
-    background: #ea580c;
-    border-color: #c2410c;
-    color: #ffffff;
+    background: #eab308;
+    border-color: #ca8a04;
+    color: #1c1917;
+    font-weight: 700;
   }
   .deck-nav-btn.primary:hover:not(:disabled) {
-    background: #c2410c;
+    background: #ca8a04;
   }
   .deck-nav-btn:disabled {
     opacity: 0.35;
@@ -222,10 +223,10 @@
 
   /* Flight Deck Navigation Ribbon */
   .flight-deck-ribbon {
-    background: #431407;
+    background: #422006;
     color: #ffffff;
     padding: 7px 20px;
-    border-bottom: 1px solid #290c04;
+    border-bottom: 1px solid #2d1604;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -244,7 +245,7 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #fed7aa;
+    color: #fef08a;
   }
   .ribbon-callsign {
     display: inline-flex;
@@ -258,7 +259,7 @@
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #ffedd5;
+    color: #fef9c3;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -270,12 +271,12 @@
     width: 6px;
     height: 6px;
     border-radius: 9999px;
-    background: #fb923c;
+    background: #facc15;
   }
   .ribbon-meta {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 10.5px;
-    color: #fed7aa;
+    color: #fef08a;
     white-space: nowrap;
   }
   @media (max-width: 900px) {
@@ -298,7 +299,7 @@
     line-height: 1.45;
   }
   .brand-icon {
-    color: #ffffff;
+    color: #1c1917;
   }
   /* Segmented Aviation Capsule Track */
   nav {
@@ -332,10 +333,10 @@
     background: rgba(255, 255, 255, 0.1);
   }
   nav button.active {
-    background: #ea580c;
-    border-color: #ea580c;
-    color: #ffffff;
-    font-weight: 700;
+    background: #eab308;
+    border-color: #eab308;
+    color: #1c1917;
+    font-weight: 800;
   }
   .nav-icon {
     display: none;
@@ -358,8 +359,8 @@
     color: #cbd5e1;
   }
   nav button.active .nav-badge {
-    background: rgba(255, 255, 255, 0.28);
-    color: #ffffff;
+    background: rgba(28, 25, 23, 0.16);
+    color: #1c1917;
     font-weight: 800;
   }
   main {
@@ -429,12 +430,12 @@
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .flight-strip:hover:not(.active) {
-    border-color: #ea580c;
-    background: #fff7ed;
+    border-color: #eab308;
+    background: #fefce8;
   }
   .flight-strip.active {
-    background: #7c2d12;
-    border-color: #7c2d12;
+    background: #854d0e;
+    border-color: #854d0e;
     color: #ffffff;
   }
   .strip-left {
@@ -455,9 +456,9 @@
     flex-shrink: 0;
   }
   .flight-strip.active .strip-num {
-    background: #ea580c;
-    border-color: #ea580c;
-    color: #ffffff;
+    background: #facc15;
+    border-color: #facc15;
+    color: #1c1917;
   }
   .strip-title {
     font-size: 12px;
@@ -474,7 +475,7 @@
     flex-shrink: 0;
   }
   .flight-strip.active .strip-meta {
-    color: #fed7aa;
+    color: #fef08a;
   }
   .cockpit-content {
     flex: 1 1 0%;
@@ -506,9 +507,9 @@
     font-weight: 800;
     padding: 3px 8px;
     border-radius: 6px;
-    background: #ffedd5;
-    border: 1px solid #fdba74;
-    color: #9a3412;
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    color: #713f12;
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
@@ -548,7 +549,7 @@
     font-weight: 800;
     padding: 2px 7px;
     border-radius: 5px;
-    background: #7c2d12;
+    background: #854d0e;
     color: #ffffff;
   }
   .guide-step-title {
@@ -645,7 +646,7 @@
   }
   .briefing-prog-fill {
     height: 100%;
-    background: #ea580c;
+    background: #eab308;
     border-radius: 9999px;
   }
   .briefing-photo {
@@ -714,14 +715,14 @@
     .deck-header-controls .deck-progress-pill { display: none; }
   }
   .deck-canvas-footer {
-    background: #431407;
+    background: #422006;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding: 8px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 11px;
-    color: #fed7aa;
+    color: #fef08a;
     flex-wrap: wrap;
     gap: 8px;
     flex-shrink: 0;
@@ -743,7 +744,7 @@
   .deck-footer-right {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10.5px;
-    color: #fdba74;
+    color: #fde047;
   }
   .card {
     background: var(--surface);
@@ -1122,11 +1123,12 @@
   .btn:hover:not(:disabled) { background: #f1f5f9; }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
+    background: #eab308;
+    border-color: #ca8a04;
+    color: #1c1917;
+    font-weight: 700;
   }
-  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-primary:hover:not(:disabled) { background: #ca8a04; }
   .audio-box {
     background: #f8fafc;
     border: 1px solid var(--border);
@@ -1152,7 +1154,7 @@
     height: 38px;
     border-radius: 9999px;
     border: none;
-    background: #7c2d12;
+    background: #854d0e;
     color: #ffffff;
     display: inline-flex;
     align-items: center;
@@ -1160,12 +1162,12 @@
     cursor: pointer;
     flex-shrink: 0;
     transition: background 0.15s ease, transform 0.1s ease;
-    box-shadow: 0 2px 4px rgba(124, 45, 18, 0.25);
+    box-shadow: 0 2px 4px rgba(133, 77, 14, 0.25);
   }
-  .cap-play-btn:hover { background: #9a3412; }
+  .cap-play-btn:hover { background: #713f12; }
   .cap-play-btn:active { transform: scale(0.96); }
-  .cap-play-btn.playing { background: #dc2626; }
-  .cap-play-btn.playing:hover { background: #b91c1c; }
+  .cap-play-btn.playing { background: #eab308; color: #1c1917; }
+  .cap-play-btn.playing:hover { background: #ca8a04; }
   .cap-rew-btn {
     height: 30px;
     padding: 0 9px;
@@ -1201,7 +1203,7 @@
     height: 100%;
     width: 0%;
     border-radius: 9999px;
-    background: #ea580c;
+    background: #eab308;
     pointer-events: none;
   }
   .cap-thumb {
@@ -1842,7 +1844,7 @@
     to { transform: translateX(0); }
   }
   .drawer-header {
-    background: linear-gradient(180deg, #7c2d12 0%, #431407 100%);
+    background: linear-gradient(180deg, #854d0e 0%, #422006 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     padding: 12px 24px;
     display: flex;
@@ -1865,9 +1867,9 @@
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    background: rgba(234, 88, 12, 0.25);
-    color: #fdba74;
-    border: 1px solid rgba(251, 146, 60, 0.45);
+    background: rgba(250, 204, 21, 0.2);
+    color: #fde047;
+    border: 1px solid rgba(250, 204, 21, 0.45);
     padding: 3px 9px;
     border-radius: 6px;
     white-space: nowrap;
