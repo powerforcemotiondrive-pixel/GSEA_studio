@@ -39,41 +39,50 @@
     min-height: 100vh;
   }
 
-  /* Centered Cockpit Deck Chassis (S1/S2/S3 & Teachers Canvas Parity) */
+  /* Centered 690px Cockpit Deck Chassis (S1/S2/S3 & Aero Lexis Parity) */
   .moodle-deck-wrapper {
     min-height: 100vh;
-    padding: 24px 16px 40px;
+    padding: 14px 16px;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
   }
   @media (max-width: 768px) {
     .moodle-deck-wrapper {
       padding: 0;
+      align-items: stretch;
     }
   }
 
   .moodle-deck-canvas {
     width: 100%;
-    max-width: 1240px;
+    max-width: 1350px;
     background: #ffffff;
     border-radius: 18px;
-    border: 1px solid rgba(203, 213, 225, 0.85);
+    border: 1px solid #cbd5e1;
     box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.04);
     overflow: hidden;
     display: flex;
     flex-direction: column;
     transition: box-shadow 0.3s ease;
   }
+  @media (min-width: 769px) {
+    .moodle-deck-canvas {
+      height: 690px;
+      min-height: 690px;
+      max-height: 690px;
+    }
+  }
   @media (max-width: 768px) {
     .moodle-deck-canvas {
       border-radius: 0;
       border: none;
       box-shadow: none;
+      min-height: 100vh;
     }
   }
 
-  /* Signature CAD Micro-Grid Technical Surface (Semester 1 & Teachers Parity) */
+  /* Signature CAD Micro-Grid Technical Surface */
   .textured-surface,
   header {
     background-color: #1e293b !important;
@@ -85,40 +94,67 @@
     background-size: 100% 100%, 16px 16px, 16px 16px, 100% 100% !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.35) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    position: sticky;
-    top: 0;
-    z-index: 30;
+    flex-shrink: 0;
   }
   .header-inner {
     max-width: 100%;
     margin: 0;
-    height: 62px;
-    padding: 0 24px;
+    min-height: 62px;
+    padding: 10px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .header-brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .header-icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #d97706;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   }
   .brand {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 800;
     letter-spacing: 0.04em;
     color: #ffffff;
     white-space: nowrap;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     text-transform: uppercase;
+  }
+  .deck-subtitle {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #cbd5e1;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 440px;
   }
   .brand-badge {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    background: rgba(217, 119, 6, 0.18);
+    background: rgba(217, 119, 6, 0.2);
     color: #fbbf24;
     border: 1px solid rgba(217, 119, 6, 0.45);
-    padding: 3px 8px;
+    padding: 2px 7px;
     border-radius: 6px;
   }
   .beta-pill {
@@ -128,52 +164,165 @@
     letter-spacing: 0.08em;
     background: #d97706;
     color: #ffffff;
-    padding: 3px 8px;
+    padding: 2px 8px;
     border-radius: 9999px;
     white-space: nowrap;
   }
+  .deck-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .deck-progress-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #6ee7b7;
+  }
+  .deck-counter {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #0f172a;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    padding: 5px 10px;
+    border-radius: 7px;
+  }
+  .deck-nav-btn {
+    background: #0f172a;
+    color: #f1f5f9;
+    border: 1px solid rgba(0, 0, 0, 0.55);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .deck-nav-btn:hover:not(:disabled) {
+    background: #020617;
+  }
+  .deck-nav-btn.primary {
+    background: #d97706;
+    border-color: #b45309;
+    color: #ffffff;
+  }
+  .deck-nav-btn.primary:hover:not(:disabled) {
+    background: #b45309;
+  }
+  .deck-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  /* Flight Deck Navigation Ribbon */
+  .flight-deck-ribbon {
+    background: #1f2937;
+    color: #ffffff;
+    padding: 7px 20px;
+    border-bottom: 1px solid #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    overflow-x: auto;
+  }
+  .ribbon-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .ribbon-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #cbd5e1;
+  }
+  .ribbon-callsign {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #f1f5f9;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .ribbon-callsign:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+  }
+  .callsign-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #f59e0b;
+  }
+  .ribbon-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .ribbon-callsign, .ribbon-meta, .ribbon-label {
+      display: none;
+    }
+  }
+
   .beta-notice-banner {
     background: #fffbeb;
     border: 1px solid #f59e0b;
-    border-left: 4px solid #d97706;
     color: #78350f;
     border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 18px;
+    padding: 9px 14px;
+    margin: 0;
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.45;
   }
   .brand-icon {
-    color: #f59e0b;
-    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
+    color: #ffffff;
   }
   /* Segmented Aviation Capsule Track */
   nav {
     display: flex;
     align-items: center;
-    gap: 4px;
-    background: rgba(15, 23, 42, 0.7);
+    gap: 3px;
+    background: rgba(0, 0, 0, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 9999px;
-    padding: 4px;
+    border-radius: 8px;
+    padding: 3px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
   }
   nav button {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 9999px;
-    padding: 6px 14px;
-    font-size: 13px;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11.5px;
     font-weight: 600;
-    color: #e2e8f0;
+    color: #cbd5e1;
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.15s ease;
@@ -187,11 +336,9 @@
     border-color: #d97706;
     color: #ffffff;
     font-weight: 700;
-    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.45);
   }
   .nav-icon {
-    font-size: 13.5px;
-    line-height: 1;
+    display: none;
   }
   .nav-label {
     letter-spacing: -0.01em;
@@ -200,20 +347,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 20px;
-    height: 18px;
-    padding: 0 6px;
+    min-width: 18px;
+    height: 16px;
+    padding: 0 5px;
     border-radius: 9999px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     background: rgba(255, 255, 255, 0.14);
     color: #cbd5e1;
-    transition: all 0.15s ease;
-  }
-  nav button:hover:not(.active) .nav-badge {
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
   }
   nav button.active .nav-badge {
     background: rgba(255, 255, 255, 0.28);
@@ -223,26 +365,366 @@
   main {
     max-width: 100%;
     margin: 0;
-    padding: 24px 28px 36px;
+    padding: 0;
+    background: #ffffff;
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .hub-view, .hub-underlay {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0%;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  .cockpit-workspace {
+    display: flex;
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .cockpit-sidebar {
+    width: 265px;
+    flex-shrink: 0;
     background: #f8fafc;
-    flex: 1 1 auto;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .cockpit-menu-head {
+    padding: 10px 12px;
+    background: #e2e8f0;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #475569;
+    flex-shrink: 0;
+  }
+  .cockpit-menu-list {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .flight-strip {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .flight-strip:hover:not(.active) {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .flight-strip.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+  .strip-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .strip-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    flex-shrink: 0;
+  }
+  .flight-strip.active .strip-num {
+    background: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+  .strip-title {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .strip-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748b;
+    flex-shrink: 0;
+  }
+  .flight-strip.active .strip-meta {
+    color: #6ee7b7;
+  }
+  .cockpit-content {
+    flex: 1 1 0%;
+    background: #ffffff;
+    overflow-y: auto;
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .guide-hero-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 18px;
+  }
+  .guide-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .guide-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .guide-title {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+  .guide-desc {
+    margin: 0;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.5;
+  }
+  .guide-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .guide-step-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .guide-step-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .guide-step-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #0f172a;
+    color: #ffffff;
+  }
+  .guide-step-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+  }
+  .guide-step-body {
+    margin: 0;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.45;
+  }
+  .guide-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    text-align: center;
+  }
+  .guide-stat-tile {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .guide-stat-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .guide-stat-lbl {
+    font-size: 11px;
+    color: #64748b;
+  }
+  .briefing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  .briefing-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .briefing-title {
+    margin: 6px 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+  .briefing-desc {
+    margin: 0;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.55;
+  }
+  .briefing-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .topic-pill {
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .briefing-prog-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 5px;
+  }
+  .briefing-prog-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+  .briefing-prog-fill {
+    height: 100%;
+    background: #d97706;
+    border-radius: 9999px;
+  }
+  .briefing-photo {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    background: #0f172a;
+    min-height: 230px;
+    max-height: 350px;
+  }
+  .briefing-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .briefing-photo-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 35%, rgba(15, 23, 42, 0.82) 100%);
+  }
+  .briefing-photo-bar {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .briefing-card-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+  .action-dock {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .action-dock-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
   }
   @media (max-width: 768px) {
-    main {
-      padding: 16px 14px 28px;
-    }
+    .cockpit-workspace { flex-direction: column; }
+    .cockpit-sidebar { width: 100%; max-height: 148px; border-right: none; border-bottom: 1px solid #e2e8f0; }
+    .cockpit-content { padding: 14px; }
+    .guide-steps-grid, .briefing-grid { grid-template-columns: 1fr; }
+    .guide-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .deck-header-controls .deck-progress-pill { display: none; }
   }
   .deck-canvas-footer {
     background: #0f172a;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 12px 24px;
+    padding: 8px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11.5px;
+    font-size: 11px;
     color: #94a3b8;
     flex-wrap: wrap;
     gap: 8px;
+    flex-shrink: 0;
   }
   .deck-footer-left {
     display: flex;
@@ -949,7 +1431,6 @@
   .student-instructions {
     background: #ffffff;
     border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
     border-radius: 10px;
     padding: 14px 18px;
     margin-bottom: 20px;
@@ -1194,7 +1675,6 @@
     gap: 10px;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-left: 4px solid var(--accent);
     border-radius: 8px;
     padding: 12px 14px;
     font-size: 13px;
@@ -1554,22 +2034,46 @@
   <div class="moodle-deck-canvas">
     <header class="textured-surface">
       <div class="header-inner">
-        <div class="brand">
-          <svg class="brand-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-          <span>ENAC GSEA LISTENING HUB</span>
-          <span class="brand-badge">DÉPARTEMENT LH / LAN</span>
+        <div class="header-brand-wrap">
+          <div class="header-icon-box">
+            <svg class="brand-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <div style="min-width:0;">
+            <div class="brand">
+              <span>ENAC GSEA AUDIO LAB</span>
+              <span class="beta-pill">BETA / TEST</span>
+            </div>
+            <div id="deck-subtitle" class="deck-subtitle">00 — Student Self-Study Guide &amp; Listening Overview</div>
+          </div>
         </div>
-        <nav id="top-nav" aria-label="Hub sections"></nav>
+        <div class="deck-header-controls">
+          <span id="header-progress-pill" class="deck-progress-pill">0 / 270 Practiced</span>
+          <button type="button" id="hdr-progress-btn" class="deck-nav-btn">Progress</button>
+          <span id="counter-badge" class="deck-counter">1 of 5</span>
+          <button type="button" id="prev-card-btn" class="deck-nav-btn">Previous</button>
+          <button type="button" id="next-card-btn" class="deck-nav-btn primary">Next</button>
+        </div>
       </div>
     </header>
+    <div id="flight-deck-ribbon" class="flight-deck-ribbon">
+      <div class="ribbon-left">
+        <span class="ribbon-label">Section:</span>
+        <nav id="top-nav" aria-label="Hub sections"></nav>
+      </div>
+      <a class="ribbon-callsign" href="https://e-campus.enac.fr" target="_blank" rel="noopener noreferrer" title="Return to ENAC e-Campus">
+        <span class="callsign-dot"></span>
+        <span>GSEA AUDIO LAB</span>
+      </a>
+      <span class="ribbon-meta">270 Audio Drills &bull; SCORM 1.2</span>
+    </div>
     <main id="app"></main>
     <footer class="deck-canvas-footer">
       <div class="deck-footer-left">
         <span class="status-indicator-dot"></span>
-        <span>Aviation Radio Simulator · BETA / TEST · SCORM 1.2 Offline Ready</span>
+        <span>Aviation Radio Simulator &bull; BETA / TEST &bull; SCORM 1.2 Offline Ready</span>
       </div>
       <div class="deck-footer-right">
-        <span>© ENAC GSEA · Département LH / LAN · Phil PARRIS</span>
+        <span>&larr; / &rarr; Step Cards &bull; ESC Close Drawer &bull; Phil PARRIS</span>
       </div>
     </footer>
   </div>
@@ -1581,6 +2085,7 @@
   var initialView = sectionCount >= 2 ? 'home' : (DATA.realDrills.length > 0 ? 'real' : (DATA.gapExercises.length > 0 ? 'gap' : 'pilot'));
   var state = {
     view: initialView,
+    deckIdx: 0,
     realIdx: 0,
     gapCat: (DATA.gapExercises[0] && DATA.gapExercises[0].category) || 'atis',
     gapIdx: 0,
@@ -1955,27 +2460,151 @@
     syncUi();
   }
 
+  function getDeckCards() {
+    var s = getProgressSummary();
+    var imgs = DATA.images || {};
+    return [
+      {
+        idx: 0,
+        num: '00',
+        view: 'home',
+        shortTitle: 'Start Here — Guide',
+        tag: 'STUDENT GUIDE',
+        title: 'Welcome & How to Use Audio Lab',
+        subtitle: '00 — Student Self-Study Guide & Listening Overview',
+        meta: s.totalDone + '/' + s.totalAll
+      },
+      {
+        idx: 1,
+        num: '01',
+        view: 'real',
+        shortTitle: 'Real ATC Clips',
+        tag: 'SECTION 1 · REAL ATC',
+        title: 'Real Pilot–Controller Word Identification',
+        subtitle: '01 — Real Pilot–Controller Word Identification (' + DATA.realDrills.length + ' Clips)',
+        description: 'Authentic pilot and controller recordings across all phases of flight. Listen carefully, pick every spoken word or phrase from a mixed list with distractors, and check the highlighted transcript.',
+        topics: ['Approach & Landing', 'Emergency Calls', 'Runway Instructions', 'Verified Transcripts'],
+        image: imgs.realAtc || 'assets/section-real-atc.jpg',
+        done: s.realDone,
+        total: s.realTotal,
+        avg: s.realAvg,
+        meta: s.realDone + '/' + s.realTotal
+      },
+      {
+        idx: 2,
+        num: '02',
+        view: 'gap',
+        shortTitle: 'Ground Ops & ICAO',
+        tag: 'SECTION 2 · GROUND OPS',
+        title: 'European & ICAO Ground Operations Gap-Fill',
+        subtitle: '02 — European & ICAO Ground Operations Gap-Fill (' + DATA.gapExercises.length + ' Drills)',
+        description: 'Structured VHF radio drills covering LFBO Toulouse-Blagnac, LFPG Paris CDG, EGLL Heathrow, and regional aerodromes. Listen and type missing runways, QNH settings, taxiways, and clearances.',
+        topics: ['ATIS (20)', 'AFIS (20)', 'Clearance (20)', 'Ground (20)', 'Pushback (20)', 'Taxiway (14)'],
+        image: imgs.groundOps || 'assets/section-ground-ops.jpg',
+        done: s.gapDone,
+        total: s.gapTotal,
+        avg: s.gapAvg,
+        meta: s.gapDone + '/' + s.gapTotal
+      },
+      {
+        idx: 3,
+        num: '03',
+        view: 'pilot',
+        shortTitle: 'Cockpit Pilot Calls',
+        tag: 'SECTION 3 · PILOT CALLS',
+        title: 'Routine & Non-Routine Pilot Messages',
+        subtitle: '03 — Routine & Non-Routine Pilot Transmissions (' + DATA.pilotMessages.length + ' Calls)',
+        description: 'Cockpit VHF transmissions across active European sectors—level changes, weather deviations, passenger incidents, and technical reports. Fill 3 key details to unlock phase of flight, context, and vocabulary.',
+        topics: ['50 Routine Calls', '50 Non-Routine Calls', 'Phase & Frequency', 'Key Vocabulary'],
+        image: imgs.pilotMessages || 'assets/section-pilot-messages.jpg',
+        done: s.pilotDone,
+        total: s.pilotTotal,
+        avg: s.pilotAvg,
+        meta: s.pilotDone + '/' + s.pilotTotal
+      },
+      {
+        idx: 4,
+        num: '04',
+        view: 'progress',
+        shortTitle: 'Progress & Report',
+        tag: 'PROGRESS & EXPORT',
+        title: 'Listening Progress & Teacher Report',
+        subtitle: '04 — Listening Progress & Teacher Report (' + s.totalDone + ' / ' + s.totalAll + ' Completed)',
+        description: 'Review your completed clips, accuracy per listening section, and full activity log. Progress saves automatically in Moodle SCORM or your browser, ready to copy or export as CSV for your teacher.',
+        topics: ['Section Accuracy', 'Completed Log', 'Copy Summary', 'CSV Export'],
+        image: imgs.hero || 'assets/hero-banner.jpg',
+        done: s.totalDone,
+        total: s.totalAll,
+        avg: s.overallAvg,
+        meta: s.overallAvg + '%'
+      }
+    ];
+  }
+
   function renderNav() {
     var nav = document.getElementById('top-nav');
+    var s = getProgressSummary();
+    var cards = getDeckCards();
+    if (state.deckIdx < 0) state.deckIdx = 0;
+    if (state.deckIdx >= cards.length) state.deckIdx = cards.length - 1;
+    var activeDeck = cards[state.deckIdx] || cards[0];
+
+    var pillEl = document.getElementById('header-progress-pill');
+    if (pillEl) pillEl.textContent = s.totalDone + ' / ' + s.totalAll + ' Practiced';
+    var subEl = document.getElementById('deck-subtitle');
+    if (subEl) subEl.textContent = activeDeck ? activeDeck.subtitle : 'Operational ATC Listening Practice';
+    var badgeEl = document.getElementById('counter-badge');
+    if (badgeEl) badgeEl.textContent = (state.deckIdx + 1) + ' of ' + cards.length;
+    var prevCardBtn = document.getElementById('prev-card-btn');
+    if (prevCardBtn) {
+      prevCardBtn.disabled = state.deckIdx === 0;
+      prevCardBtn.onclick = function() {
+        if (state.deckIdx > 0) {
+          state.deckIdx--;
+          state.view = 'home';
+          render();
+        }
+      };
+    }
+    var nextCardBtn = document.getElementById('next-card-btn');
+    if (nextCardBtn) {
+      nextCardBtn.disabled = state.deckIdx >= cards.length - 1;
+      nextCardBtn.onclick = function() {
+        if (state.deckIdx < cards.length - 1) {
+          state.deckIdx++;
+          state.view = 'home';
+          render();
+        }
+      };
+    }
+    var hdrProgBtn = document.getElementById('hdr-progress-btn');
+    if (hdrProgBtn) {
+      hdrProgBtn.onclick = function() {
+        state.deckIdx = 4;
+        state.view = 'progress';
+        render();
+      };
+    }
+
     var items = [];
     if (sectionCount >= 2) {
-      items.push({ id: 'home', label: 'Hub Home', icon: '🏠', count: null });
+      items.push({ id: 'home', deckIdx: 0, label: 'Start', count: null });
     }
     if (DATA.realDrills.length > 0) {
-      items.push({ id: 'real', label: 'Real ATC', icon: '🎙️', count: DATA.realDrills.length });
+      items.push({ id: 'real', deckIdx: 1, label: 'Real ATC', count: DATA.realDrills.length });
     }
     if (DATA.gapExercises.length > 0) {
-      items.push({ id: 'gap', label: 'Ground Ops', icon: '🛫', count: DATA.gapExercises.length });
+      items.push({ id: 'gap', deckIdx: 2, label: 'Ground Ops', count: DATA.gapExercises.length });
     }
     if (DATA.pilotMessages.length > 0) {
-      items.push({ id: 'pilot', label: 'Pilot Calls', icon: '👨‍✈️', count: DATA.pilotMessages.length });
+      items.push({ id: 'pilot', deckIdx: 3, label: 'Pilot Calls', count: DATA.pilotMessages.length });
     }
-    items.push({ id: 'progress', label: 'Progress', icon: '📊', count: getProgressSummary().totalDone });
+    items.push({ id: 'progress', deckIdx: 4, label: 'Progress', count: s.totalDone });
+
     nav.innerHTML = items.map(function(it) {
-      var isAct = state.view === it.id;
+      var isAct = state.view === 'home' ? (state.deckIdx === it.deckIdx) : (state.view === it.id);
       var countBadge = it.count !== null ? '<span class="nav-badge">' + it.count + '</span>' : '';
-      return '<button data-nav="' + it.id + '" class="' + (isAct ? 'active' : '') + '">' +
-        '<span class="nav-icon">' + it.icon + '</span>' +
+      return '<button data-nav="' + it.id + '" data-nav-idx="' + it.deckIdx + '" class="' + (isAct ? 'active' : '') + '">' +
         '<span class="nav-label">' + esc(it.label) + '</span>' +
         countBadge +
       '</button>';
@@ -1983,122 +2612,153 @@
     nav.querySelectorAll('button').forEach(function(btn) {
       btn.onclick = function() {
         var target = btn.getAttribute('data-nav');
-        if (target !== state.view) {
-          var root = document.getElementById('app');
-          if (root) root.querySelectorAll('audio').forEach(function(a) { try { a.pause(); } catch(e) {} });
-        }
-        state.view = target;
+        var dIdx = Number(btn.getAttribute('data-nav-idx'));
+        var root = document.getElementById('app');
+        if (root) root.querySelectorAll('audio').forEach(function(a) { try { a.pause(); } catch(e) {} });
+        state.deckIdx = isNaN(dIdx) ? 0 : dIdx;
+        state.view = target === 'home' ? 'home' : target;
         render();
       };
     });
   }
 
   function renderHome() {
-    var heroImg = DATA.images && DATA.images.hero ? '<img src="' + esc(DATA.images.hero) + '" alt="Air traffic control tower overlooking a European airport runway" />' : '';
-    var realImg = DATA.images && DATA.images.realAtc ? '<img src="' + esc(DATA.images.realAtc) + '" alt="Air traffic control tower console and headset" />' : '';
-    var gapImg = DATA.images && DATA.images.groundOps ? '<img src="' + esc(DATA.images.groundOps) + '" alt="Commercial aircraft pushing back onto airport taxiway" />' : '';
-    var pilotImg = DATA.images && DATA.images.pilotMessages ? '<img src="' + esc(DATA.images.pilotMessages) + '" alt="Airliner flight deck cruising above European clouds" />' : '';
-    var realDone = Object.keys(state.checkedReal).length;
-    var gapDone = Object.keys(state.checkedGap).length;
-    var pilotDone = Object.keys(state.checkedPilot).length;
+    var cards = getDeckCards();
+    var s = getProgressSummary();
+    var card = cards[state.deckIdx] || cards[0];
 
-    var catCards = [
-      ['atis', 'ATIS', 'Weather, runways, QNH & transition level'],
-      ['afis', 'AFIS', 'Traffic advisories & aerodrome info'],
-      ['clearance', 'Route Clearance', 'IFR delivery, SIDs, initial climb & squawk'],
-      ['ground', 'Ground', 'Start-up, CTOT slots, stands & de-icing'],
-      ['pushback', 'Pushback', 'Nose/tail headings & release points'],
-      ['taxiway', 'Taxiway Movements', 'Routes, hold short & runway crossings']
-    ].map(function(c) {
-      var cnt = DATA.gapExercises.filter(function(g) { return g.category === c[0]; }).length;
-      if (cnt === 0) return '';
-      return '<button class="cat-mini-btn" data-home-cat="' + c[0] + '">' +
-        '<p class="cat-mini-title">' + esc(c[1]) + ' <span style="font-weight:400;color:var(--muted);">· ' + cnt + ' drills</span></p>' +
-        '<p class="cat-mini-sub">' + esc(c[2]) + '</p>' +
-      '</button>';
-    }).join('');
-
-    var cardsHtml = '';
-    if (DATA.realDrills.length > 0) {
-      cardsHtml += '<section class="section-card">' +
-          '<div class="section-media">' + realImg + '<div class="section-media-scrim"></div>' +
-            '<div class="section-media-meta"><span>Section 1 · ' + DATA.realDrills.length + ' Real ATC Clips</span>' +
-            (realDone > 0 ? '<span style="color:#a7f3d0;">' + realDone + ' practiced</span>' : '') + '</div>' +
-          '</div>' +
-          '<div class="section-body">' +
-            '<div>' +
-              '<h2 class="section-title">Real Pilot–Controller Word Identification</h2>' +
-              '<p class="section-desc">Authentic pilot and controller recordings across all phases of flight. Select every spoken word or phrase from a mixed word box, then review the verified transcript.</p>' +
-              '<div class="section-list"><strong>What you will do:</strong><ol><li>Play a real ATC radio recording from the clip list.</li><li>Click every word or phrase you heard (watch out for distractors).</li><li>Check your answers and read the highlighted transcript.</li></ol></div>' +
-            '</div>' +
-            '<div class="section-footer">' +
-              '<span class="meta" style="margin:0;font-family:ui-monospace,Menlo,monospace;">' + DATA.realDrills.length + ' clips · Slide-over drawer</span>' +
-              '<button class="btn btn-primary" id="go-real">Launch Section 1 ↗</button>' +
-            '</div>' +
-          '</div>' +
-        '</section>';
-    }
-    if (DATA.gapExercises.length > 0) {
-      cardsHtml += '<section class="section-card">' +
-          '<div class="section-media">' + gapImg + '<div class="section-media-scrim"></div>' +
-            '<div class="section-media-meta"><span>Section 2 · ' + DATA.gapExercises.length + ' ICAO Gap-Fill Drills</span>' +
-            (gapDone > 0 ? '<span style="color:#a7f3d0;">' + gapDone + ' practiced</span>' : '') + '</div>' +
-          '</div>' +
-          '<div class="section-body">' +
-            '<div>' +
-              '<h2 class="section-title">European &amp; ICAO Ground Operations Gap-Fill</h2>' +
-              '<p class="section-desc">VHF radio drills covering <strong>LFBO Toulouse-Blagnac</strong>, <strong>LFPG Paris CDG</strong>, <strong>EGLL Heathrow</strong>, and regional fields. Type missing runways, QNH, taxiways, and clearances.</p>' +
-              '<div class="cat-mini-grid">' + catCards + '</div>' +
-            '</div>' +
-            '<div class="section-footer">' +
-              '<span class="meta" style="margin:0;font-family:ui-monospace,Menlo,monospace;">' + DATA.gapExercises.length + ' drills · Slide-over drawer</span>' +
-              '<button class="btn btn-primary" id="go-gap">Launch Section 2 ↗</button>' +
-            '</div>' +
-          '</div>' +
-        '</section>';
-    }
-    if (DATA.pilotMessages.length > 0) {
-      cardsHtml += '<section class="section-card">' +
-          '<div class="section-media">' + pilotImg + '<div class="section-media-scrim"></div>' +
-            '<div class="section-media-meta"><span>Section 3 · ' + DATA.pilotMessages.length + ' Pilot Messages</span>' +
-            (pilotDone > 0 ? '<span style="color:#a7f3d0;">' + pilotDone + ' practiced</span>' : '') + '</div>' +
-          '</div>' +
-          '<div class="section-body">' +
-            '<div>' +
-              '<h2 class="section-title">Routine &amp; Non-Routine Pilot Messages</h2>' +
-              '<p class="section-desc">Cockpit VHF calls on active European frequencies—passing FL240, sick passenger on board, weather deviations, and technical reports. Fill 3 gaps, then unlock Phase of Flight, Context, and Useful Vocabulary.</p>' +
-              '<div class="section-list"><strong>After checking each call:</strong><ol><li>See the exact <strong>Phase of Flight</strong> &amp; active frequency.</li><li>Read a concise <strong>Situation Context</strong> briefing.</li><li>Study 3 key <strong>Useful Aviation Vocabulary</strong> terms.</li></ol></div>' +
-            '</div>' +
-            '<div class="section-footer">' +
-              '<span class="meta" style="margin:0;font-family:ui-monospace,Menlo,monospace;">' + DATA.pilotMessages.length + ' calls · Slide-over drawer</span>' +
-              '<button class="btn btn-primary" id="go-pilot">Launch Section 3 ↗</button>' +
-            '</div>' +
-          '</div>' +
-        '</section>';
-    }
-
-    return '<div class="beta-notice-banner" role="status">' +
-        '<span class="beta-pill">BETA / TEST</span>' +
-        '<div><strong>BETA / TEST VERSION</strong> — This is a beta version, so there may be some inaccuracies and errors. It is for training purposes only. Exercises in Sections 2 and 3 are AI-generated and intended for practice only; accents are added just to give variation and are not intended to replicate regional accents.</div>' +
+    var sidebarHtml = '<aside class="cockpit-sidebar">' +
+      '<div class="cockpit-menu-head">Contents Menu</div>' +
+      '<div class="cockpit-menu-list">' +
+        cards.map(function(c) {
+          var isAct = c.idx === state.deckIdx;
+          return '<button type="button" class="flight-strip' + (isAct ? ' active' : '') + '" data-deck-idx="' + c.idx + '">' +
+            '<span class="strip-left">' +
+              '<span class="strip-num">' + esc(c.num) + '</span>' +
+              '<span class="strip-title">' + esc(c.shortTitle) + '</span>' +
+            '</span>' +
+            '<span class="strip-meta">' + esc(c.meta) + '</span>' +
+          '</button>';
+        }).join('') +
       '</div>' +
-      '<section class="hero-shell">' +
-        '<div class="hero-banner">' +
-          heroImg +
-          '<div class="hero-scrim"></div>' +
-          '<div class="hero-content">' +
-            '<p class="hero-kicker">ENAC GSEA · B1 / B2 Listening Comprehension</p>' +
-            '<h1 class="hero-title">ATC Listening Comprehension Hub</h1>' +
-            '<p class="hero-sub">Train with real pilot–controller radio recordings, European ICAO ground operations drills, and routine &amp; non-routine cockpit pilot messages. Listen as many times as you need—there is no passing score and no grade penalty.</p>' +
-            '' +
+    '</aside>';
+
+    var mainHtml = '';
+    if (card.idx === 0) {
+      mainHtml =
+        '<div class="beta-notice-banner" role="status">' +
+          '<span class="beta-pill">BETA / TEST</span>' +
+          '<div><strong>Training Notice:</strong> This is a beta version, so there may be some inaccuracies and errors. Sections 2 and 3 use AI-generated radio audio with varied accents for practice only and are not intended to replicate regional accents.</div>' +
+        '</div>' +
+        '<div class="guide-hero-box">' +
+          '<div class="guide-top-row">' +
+            '<span class="guide-tag">Card 00 &bull; B1 / B2 Listening Comprehension</span>' +
+            '<span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;color:#047857;">Auto-Saved Offline &amp; in Moodle SCORM</span>' +
+          '</div>' +
+          '<h2 class="guide-title">Welcome to ENAC GSEA Audio Lab</h2>' +
+          '<p class="guide-desc">Train your listening across <strong>270 aviation radio exercises</strong> in three structured bays: real ATC recordings, ICAO ground operations drills, and cockpit pilot calls. Replay clips as many times as you need with zero grade penalty.</p>' +
+        '</div>' +
+        '<div class="guide-steps-grid">' +
+          '<div class="guide-step-card">' +
+            '<div class="guide-step-head"><span class="guide-step-badge">STEP 1</span><h3 class="guide-step-title">Choose a Listening Bay (01–03)</h3></div>' +
+            '<p class="guide-step-body">Use the left <strong>Contents Menu</strong> or <strong>Previous / Next</strong> buttons to inspect each section, then launch directly into a clip or airport category.</p>' +
+          '</div>' +
+          '<div class="guide-step-card">' +
+            '<div class="guide-step-head"><span class="guide-step-badge">STEP 2</span><h3 class="guide-step-title">Listen at Your Own Pace</h3></div>' +
+            '<p class="guide-step-body">Play transmissions at <strong>1.0x</strong> normal speed or switch to <strong>0.85x</strong> slower playback, rewind 5 seconds, and turn hints on if needed.</p>' +
+          '</div>' +
+          '<div class="guide-step-card">' +
+            '<div class="guide-step-head"><span class="guide-step-badge">STEP 3</span><h3 class="guide-step-title">Complete &amp; Check Debrief</h3></div>' +
+            '<p class="guide-step-body">Pick spoken words or fill missing ICAO details, then click <strong>Check My Answers</strong> to inspect highlighted transcripts, context, and key vocabulary.</p>' +
+          '</div>' +
+          '<div class="guide-step-card">' +
+            '<div class="guide-step-head"><span class="guide-step-badge">STEP 4</span><h3 class="guide-step-title">Track &amp; Export Progress (04)</h3></div>' +
+            '<p class="guide-step-body">Open <strong>Card 04</strong> at any time to check your accuracy across all three sections, copy a summary, or download a CSV report for your teacher.</p>' +
           '</div>' +
         '</div>' +
-        '<div class="hero-steps">' +
-          '<div class="hero-step"><p class="step-num">01. Listen</p><p class="step-head">Replay at your own pace</p><p class="step-body">Play clips freely or switch to 0.85x speed when radio phraseology is fast.</p></div>' +
-          '<div class="hero-step"><p class="step-num">02. Complete</p><p class="step-head">Select words or fill gaps</p><p class="step-body">Pick spoken words in real ATC clips, or type key ICAO figures and pilot details.</p></div>' +
-          '<div class="hero-step"><p class="step-num">03. Review</p><p class="step-head">Check &amp; read the debrief</p><p class="step-body">See immediate feedback, transcripts, phase of flight, context, and key vocabulary.</p></div>' +
+        '<div>' +
+          '<div class="guide-stats-grid" style="margin-bottom:12px;">' +
+            '<div class="guide-stat-tile"><div class="guide-stat-val">' + s.realDone + ' / ' + s.realTotal + '</div><div class="guide-stat-lbl">Real ATC Clips</div></div>' +
+            '<div class="guide-stat-tile"><div class="guide-stat-val">' + s.gapDone + ' / ' + s.gapTotal + '</div><div class="guide-stat-lbl">Ground Ops Drills</div></div>' +
+            '<div class="guide-stat-tile"><div class="guide-stat-val">' + s.pilotDone + ' / ' + s.pilotTotal + '</div><div class="guide-stat-lbl">Pilot Calls</div></div>' +
+            '<div class="guide-stat-tile"><div class="guide-stat-val" style="color:#047857;">' + s.overallAvg + '%</div><div class="guide-stat-lbl">Average Accuracy</div></div>' +
+          '</div>' +
+          '<div class="action-dock">' +
+            '<div class="action-dock-left">' +
+              '<button type="button" class="btn btn-primary" id="go-real">Start Section 1: Real ATC (' + DATA.realDrills.length + ') &rarr;</button>' +
+              '<button type="button" class="btn" id="go-gap">Open Ground Ops (' + DATA.gapExercises.length + ')</button>' +
+              '<button type="button" class="btn" id="go-pilot">Open Pilot Calls (' + DATA.pilotMessages.length + ')</button>' +
+            '</div>' +
+            '<span class="meta" style="margin:0;font-family:ui-monospace,Menlo,monospace;">' + s.totalDone + ' / ' + s.totalAll + ' Total Practiced</span>' +
+          '</div>' +
+        '</div>';
+    } else {
+      var pctDone = card.total > 0 ? Math.round((card.done / card.total) * 100) : 0;
+      var topicsHtml = (card.topics && card.topics.length)
+        ? '<div class="briefing-topics">' + card.topics.map(function(tp) { return '<span class="topic-pill">' + esc(tp) + '</span>'; }).join('') + '</div>'
+        : '';
+
+      var dockButtons = '';
+      if (card.view === 'real') {
+        dockButtons = '<button type="button" class="btn btn-primary" id="go-real">Launch Section 1: Real ATC (' + DATA.realDrills.length + ' Clips) &rarr;</button>';
+      } else if (card.view === 'gap') {
+        var catBtns = [
+          ['atis', 'ATIS'],
+          ['afis', 'AFIS'],
+          ['clearance', 'Clearance'],
+          ['ground', 'Ground'],
+          ['pushback', 'Pushback'],
+          ['taxiway', 'Taxiway']
+        ].map(function(c) {
+          var cnt = DATA.gapExercises.filter(function(g) { return g.category === c[0]; }).length;
+          return cnt > 0 ? '<button type="button" class="btn" data-home-cat="' + c[0] + '">' + esc(c[1]) + ' (' + cnt + ')</button>' : '';
+        }).join('');
+        dockButtons = '<button type="button" class="btn btn-primary" id="go-gap">All Ground Ops (' + DATA.gapExercises.length + ') &rarr;</button>' + catBtns;
+      } else if (card.view === 'pilot') {
+        dockButtons = '<button type="button" class="btn btn-primary" id="go-pilot">All Pilot Calls (' + DATA.pilotMessages.length + ') &rarr;</button>' +
+          '<button type="button" class="btn" data-home-pfilter="routine">Routine Calls (' + DATA.pilotMessages.filter(function(m) { return m.messageType === 'routine'; }).length + ')</button>' +
+          '<button type="button" class="btn" data-home-pfilter="non_routine">Non-Routine Calls (' + DATA.pilotMessages.filter(function(m) { return m.messageType === 'non_routine'; }).length + ')</button>';
+      } else {
+        dockButtons = '<button type="button" class="btn btn-primary" id="go-progress">Open Full Progress &amp; CSV Report &rarr;</button>';
+      }
+
+      var openBtnId = card.view === 'real' ? 'hero-real' : (card.view === 'gap' ? 'hero-gap' : (card.view === 'pilot' ? 'hero-pilot' : 'hero-progress'));
+      var progLabel = card.idx === 4 ? 'Overall Hub Completion' : 'Section Practice Progress';
+      var progStat = card.done + ' / ' + card.total + ' (' + pctDone + '%, Avg: ' + card.avg + '%)';
+
+      mainHtml =
+        '<div class="briefing-grid">' +
+          '<div class="briefing-box">' +
+            '<div>' +
+              '<span class="guide-tag">' + esc(card.tag) + '</span>' +
+              '<h2 class="briefing-title">' + esc(card.title) + '</h2>' +
+              '<p class="briefing-desc">' + esc(card.description) + '</p>' +
+            '</div>' +
+            topicsHtml +
+            '<div>' +
+              '<div class="briefing-prog-row"><span>' + progLabel + '</span><span style="font-family:ui-monospace,Menlo,monospace;">' + esc(progStat) + '</span></div>' +
+              '<div class="briefing-prog-track"><div class="briefing-prog-fill" style="width:' + pctDone + '%"></div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="briefing-photo">' +
+            '<img src="' + esc(card.image) + '" alt="' + esc(card.title) + '" />' +
+            '<div class="briefing-photo-scrim"></div>' +
+            '<div class="briefing-photo-bar">' +
+              '<span class="briefing-card-pill">CARD ' + esc(card.num) + '</span>' +
+              '<button type="button" class="btn btn-primary" id="' + openBtnId + '">Open Activity Drawer &rarr;</button>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
-      '</section>' +
-      '<div class="grid-sections">' + cardsHtml + '</div>';
+        '<div class="action-dock">' +
+          '<div class="action-dock-left">' + dockButtons + '</div>' +
+          '<span class="meta" style="margin:0;font-family:ui-monospace,Menlo,monospace;">Slide-over exercise drawer</span>' +
+        '</div>';
+    }
+
+    return '<div class="cockpit-workspace">' +
+      sidebarHtml +
+      '<div class="cockpit-content">' + mainHtml + '</div>' +
+    '</div>';
   }
 
   function renderReal() {
@@ -2707,20 +3367,40 @@
       var b1 = document.getElementById('go-real');
       var b2 = document.getElementById('go-gap');
       var b3 = document.getElementById('go-pilot');
+      var b4 = document.getElementById('go-progress');
       var h1 = document.getElementById('hero-real');
       var h2 = document.getElementById('hero-gap');
       var h3 = document.getElementById('hero-pilot');
-      if (b1) b1.onclick = function() { state.view = 'real'; render(); };
-      if (b2) b2.onclick = function() { state.view = 'gap'; render(); };
-      if (b3) b3.onclick = function() { state.view = 'pilot'; render(); };
-      if (h1) h1.onclick = function() { state.view = 'real'; render(); };
-      if (h2) h2.onclick = function() { state.view = 'gap'; render(); };
-      if (h3) h3.onclick = function() { state.view = 'pilot'; render(); };
+      var h4 = document.getElementById('hero-progress');
+      if (b1) b1.onclick = function() { state.deckIdx = 1; state.view = 'real'; render(); };
+      if (b2) b2.onclick = function() { state.deckIdx = 2; state.view = 'gap'; render(); };
+      if (b3) b3.onclick = function() { state.deckIdx = 3; state.view = 'pilot'; render(); };
+      if (b4) b4.onclick = function() { state.deckIdx = 4; state.view = 'progress'; render(); };
+      if (h1) h1.onclick = function() { state.deckIdx = 1; state.view = 'real'; render(); };
+      if (h2) h2.onclick = function() { state.deckIdx = 2; state.view = 'gap'; render(); };
+      if (h3) h3.onclick = function() { state.deckIdx = 3; state.view = 'pilot'; render(); };
+      if (h4) h4.onclick = function() { state.deckIdx = 4; state.view = 'progress'; render(); };
+      root.querySelectorAll('[data-deck-idx]').forEach(function(btn) {
+        btn.onclick = function() {
+          state.deckIdx = Number(btn.getAttribute('data-deck-idx')) || 0;
+          render();
+        };
+      });
       root.querySelectorAll('[data-home-cat]').forEach(function(btn) {
         btn.onclick = function() {
           state.gapCat = btn.getAttribute('data-home-cat');
           state.gapIdx = 0;
+          state.deckIdx = 2;
           state.view = 'gap';
+          render();
+        };
+      });
+      root.querySelectorAll('[data-home-pfilter]').forEach(function(btn) {
+        btn.onclick = function() {
+          state.pilotFilter = btn.getAttribute('data-home-pfilter');
+          state.pilotIdx = 0;
+          state.deckIdx = 3;
+          state.view = 'pilot';
           render();
         };
       });
@@ -3041,7 +3721,7 @@
     if (ng) ng.onclick = function() { if (state.gapIdx < byCat.length - 1) { state.gapIdx++; render(); } };
   }
 
-  // Keyboard shortcut: ESC closes active exercise drawer
+  // Keyboard shortcuts: ESC closes active drawer; Left/Right arrows step cards on Home
   window.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && state.view !== 'home') {
       var root = document.getElementById('app');
@@ -3049,6 +3729,22 @@
       drawerMounted = false;
       state.view = 'home';
       render();
+      return;
+    }
+    var activeTag = (typeof document !== 'undefined' && document.activeElement && document.activeElement.tagName)
+      ? document.activeElement.tagName.toLowerCase()
+      : '';
+    if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
+    if (state.view === 'home') {
+      if (e.key === 'ArrowRight' && state.deckIdx < 4) {
+        e.preventDefault();
+        state.deckIdx++;
+        render();
+      } else if (e.key === 'ArrowLeft' && state.deckIdx > 0) {
+        e.preventDefault();
+        state.deckIdx--;
+        render();
+      }
     }
   });
 

@@ -6,7 +6,9 @@
     "test": "node scripts/validate.js",
     "validate": "node scripts/validate.js",
     "optimize": "node scripts/optimize-audio.js",
-    "package": "node scripts/package-scorm.js",
+    "package": "node scripts/package-scorm.js && node scripts/package-iso.js",
+    "package:scorm": "node scripts/package-scorm.js",
+    "package:iso": "node scripts/package-iso.js",
     "ingest": "node scripts/ingest.js"
   },
   "author": "Phil PARRIS",

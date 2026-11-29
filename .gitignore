@@ -28,6 +28,8 @@ dist/
 dist-ssr/
 *.local
 *.zip
+*.iso
+*.dmg
 
 # Environment variables
 .env
