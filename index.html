@@ -83,9 +83,7 @@
   }
 
   /* Signature CAD Micro-Grid Technical Surface (ATC Radar Teal Theme) */
-  .textured-surface,
-  header {
-    background-color: #115e59 !important;
+  .textured-surface {
     background-image: 
       radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 75%),
       linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
@@ -93,14 +91,23 @@
       linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.18) 100%) !important;
     background-size: 100% 100%, 16px 16px, 16px 16px, 100% 100% !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.35) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  header {
+    background-color: #115e59 !important;
+    border-bottom: none;
     flex-shrink: 0;
+  }
+  button, a[role="button"] {
+    background-image: none !important;
+  }
+  .hidden {
+    display: none !important;
   }
   .header-inner {
     max-width: 100%;
     margin: 0;
-    min-height: 62px;
-    padding: 10px 22px;
+    min-height: 76px;
+    padding: 14px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -202,10 +209,11 @@
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.15s ease, opacity 0.15s ease;
+    transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
   }
   .deck-nav-btn:hover:not(:disabled) {
     background: #082928;
+    transform: translateY(-1px);
   }
   .deck-nav-btn.primary {
     background: #0d9488;
@@ -219,6 +227,20 @@
   .deck-nav-btn:disabled {
     opacity: 0.35;
     cursor: not-allowed;
+  }
+  .hdr-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #10b981;
+    flex-shrink: 0;
+  }
+  @keyframes gseaPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  .pulse-dot {
+    animation: gseaPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
 
   /* Flight Deck Navigation Ribbon */
@@ -235,10 +257,26 @@
     overflow-x: auto;
   }
   .ribbon-left {
+    flex: 1 1 0%;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
+  }
+  .ribbon-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ribbon-right {
+    flex: 1 1 0%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
   }
   .ribbon-label {
     font-size: 10px;
@@ -262,10 +300,19 @@
     color: #ccfbf1;
     text-decoration: none;
     white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
   }
   .ribbon-callsign:hover {
     border-color: rgba(255, 255, 255, 0.4);
     color: #ffffff;
+  }
+  .callsign-arrow {
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+    flex-shrink: 0;
+  }
+  .ribbon-callsign:hover .callsign-arrow {
+    opacity: 1;
   }
   .callsign-dot {
     width: 6px;
@@ -280,7 +327,7 @@
     white-space: nowrap;
   }
   @media (max-width: 900px) {
-    .ribbon-callsign, .ribbon-meta, .ribbon-label {
+    .ribbon-center, .ribbon-right, .ribbon-label {
       display: none;
     }
   }
@@ -389,7 +436,7 @@
     overflow: hidden;
   }
   .cockpit-sidebar {
-    width: 265px;
+    width: 256px;
     flex-shrink: 0;
     background: #f8fafc;
     border-right: 1px solid #e2e8f0;
@@ -715,23 +762,28 @@
     .deck-header-controls .deck-progress-pill { display: none; }
   }
   .deck-canvas-footer {
-    background: #0c3c3a;
+    background-color: #0c3c3a;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 8px 22px;
+    padding: 8px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 11px;
     color: #99f6e4;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-wrap: nowrap;
+    gap: 12px;
     flex-shrink: 0;
+    position: relative;
   }
   .deck-footer-left {
     display: flex;
     align-items: center;
     gap: 8px;
     font-weight: 500;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .status-indicator-dot {
     width: 7px;
@@ -740,11 +792,79 @@
     background: #10b981;
     box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
     display: inline-block;
+    flex-shrink: 0;
+  }
+  .deck-footer-center {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(153, 246, 228, 0.72);
+    font-size: 10.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .deck-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10.5px;
     color: #99f6e4;
+    flex-shrink: 0;
+  }
+  #deck-fullscreen-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ccfbf1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  #deck-fullscreen-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+  @media (min-width: 768px) {
+    #deck-fullscreen-btn {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 639px) {
+    .mobile-hide {
+      display: none !important;
+    }
+  }
+  .footer-version-pill {
+    padding: 2px 7px;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 10px;
+    font-weight: 700;
+    color: #ccfbf1;
+    white-space: nowrap;
+  }
+  .enac-footer-link {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.9;
+    transition: opacity 0.15s ease;
+    text-decoration: none;
+  }
+  .enac-footer-link:hover {
+    opacity: 1;
+  }
+  .enac-footer-logo {
+    height: 20px;
+    width: auto;
+    display: block;
   }
   .card {
     background: var(--surface);
@@ -1829,7 +1949,7 @@
     bottom: 0;
     right: 0;
     width: 100%;
-    max-width: 1140px;
+    max-width: 56rem;
     height: 100vh;
     background: #f8fafc;
     z-index: 100;
@@ -1839,14 +1959,19 @@
     overflow: hidden;
     animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
+  @media (min-width: 1536px) {
+    .drawer-container {
+      max-width: 72rem;
+    }
+  }
   @keyframes drawerSlideIn {
     from { transform: translateX(100%); }
     to { transform: translateX(0); }
   }
   .drawer-header {
-    background: linear-gradient(180deg, #115e59 0%, #0c3c3a 100%);
+    background-color: #115e59;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 12px 24px;
+    padding: 14px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1893,18 +2018,50 @@
   .drawer-close-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f8fafc;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+  .drawer-close-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  .drawer-footer {
+    background-color: #0c3c3a;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .drawer-footer-close-btn {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.22);
     color: #f8fafc;
     padding: 6px 14px;
     border-radius: 8px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s ease;
   }
-  .drawer-close-btn:hover {
+  .drawer-footer-close-btn:hover {
     background: rgba(255, 255, 255, 0.24);
     color: #ffffff;
     border-color: rgba(255, 255, 255, 0.4);
@@ -2040,7 +2197,7 @@
           <div class="header-icon-box">
             <svg class="brand-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
           </div>
-          <div style="min-width:0;">
+          <div style="min-width:0; min-height:40px; max-height:40px; display:flex; flex-direction:column; justify-content:center;">
             <div class="brand">
               <span>ENAC GSEA AUDIO LAB</span>
               <span class="beta-pill">BETA / TEST</span>
@@ -2050,7 +2207,7 @@
         </div>
         <div class="deck-header-controls">
           <span id="header-progress-pill" class="deck-progress-pill">0 / 270 Practiced</span>
-          <button type="button" id="hdr-progress-btn" class="deck-nav-btn">Progress</button>
+          <button type="button" id="hdr-progress-btn" class="deck-nav-btn" style="display:inline-flex;align-items:center;gap:6px;"><span class="hdr-status-dot pulse-dot" aria-hidden="true"></span><span>Progress</span></button>
           <span id="counter-badge" class="deck-counter">1 of 5</span>
           <button type="button" id="prev-card-btn" class="deck-nav-btn">Previous</button>
           <button type="button" id="next-card-btn" class="deck-nav-btn primary">Next</button>
@@ -2062,20 +2219,35 @@
         <span class="ribbon-label">Section:</span>
         <nav id="top-nav" aria-label="Hub sections"></nav>
       </div>
-      <a class="ribbon-callsign" href="https://e-campus.enac.fr" target="_blank" rel="noopener noreferrer" title="Return to ENAC e-Campus">
-        <span class="callsign-dot"></span>
-        <span>GSEA AUDIO LAB</span>
-      </a>
-      <span class="ribbon-meta">270 Audio Drills &bull; SCORM 1.2</span>
+      <div class="ribbon-center">
+        <a class="ribbon-callsign" href="https://e-campus.enac.fr" target="_blank" rel="noopener noreferrer" title="Return to ENAC e-Campus">
+          <span class="callsign-dot pulse-dot"></span>
+          <span>GSEA AUDIO LAB</span>
+          <svg class="callsign-arrow" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+      <div class="ribbon-right">
+        <span class="ribbon-meta">270 Audio Drills &bull; SCORM 1.2</span>
+      </div>
     </div>
     <main id="app"></main>
-    <footer class="deck-canvas-footer">
+    <footer class="deck-canvas-footer textured-surface">
       <div class="deck-footer-left">
-        <span class="status-indicator-dot"></span>
-        <span>Aviation Radio Simulator &bull; BETA / TEST &bull; SCORM 1.2 Offline Ready</span>
+        <span class="status-indicator-dot pulse-dot" aria-hidden="true"></span>
+        <span id="footer-status">Active: Student Self-Study Guide</span>
+      </div>
+      <div class="deck-footer-center mobile-hide">
+        <span>&larr; / &rarr; Step Cards &bull; ESC Close Drawer &bull; Phil PARRIS</span>
       </div>
       <div class="deck-footer-right">
-        <span>&larr; / &rarr; Step Cards &bull; ESC Close Drawer &bull; Phil PARRIS</span>
+        <button type="button" id="deck-fullscreen-btn" onclick="window.toggleDeckFullScreen && window.toggleDeckFullScreen()" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+          <svg id="deck-fs-icon-expand" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <svg id="deck-fs-icon-compress" class="hidden" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+        </button>
+        <span class="footer-version-pill">v1.0.0</span>
+        <a class="enac-footer-link" href="https://e-campus.enac.fr" target="_blank" rel="noopener noreferrer" title="ENAC e-Campus">
+          <img src="assets/enac_logo_white.png" alt="ENAC" class="enac-footer-logo">
+        </a>
       </div>
     </footer>
   </div>
@@ -2555,6 +2727,8 @@
     if (pillEl) pillEl.textContent = s.totalDone + ' / ' + s.totalAll + ' Practiced';
     var subEl = document.getElementById('deck-subtitle');
     if (subEl) subEl.textContent = activeDeck ? activeDeck.subtitle : 'Operational ATC Listening Practice';
+    var fStatusEl = document.getElementById('footer-status');
+    if (fStatusEl) fStatusEl.textContent = 'Active: ' + ((activeDeck && (activeDeck.shortTitle || activeDeck.title)) || 'Student Self-Study Guide');
     var badgeEl = document.getElementById('counter-badge');
     if (badgeEl) badgeEl.textContent = (state.deckIdx + 1) + ' of ' + cards.length;
     var prevCardBtn = document.getElementById('prev-card-btn');
@@ -3310,9 +3484,9 @@
           '</div>' +
         '</div>' +
         '<div class="progress-action-row">' +
-          '<button type="button" class="btn btn-primary" id="copy-progress-btn">📋 Copy Summary for Teacher</button>' +
-          '<button type="button" class="btn" id="csv-progress-btn">⬇️ Download CSV Report</button>' +
-          '<button type="button" class="btn" id="reset-progress-btn" style="margin-left:auto;">🗑️ Reset Progress</button>' +
+          '<button type="button" class="btn btn-primary" id="copy-progress-btn">Copy Summary for Teacher</button>' +
+          '<button type="button" class="btn" id="csv-progress-btn">Download CSV Report</button>' +
+          '<button type="button" class="btn" id="reset-progress-btn" style="margin-left:auto;">Reset Progress</button>' +
           '<span id="progress-copy-toast" class="progress-copy-toast">Copied to clipboard!</span>' +
         '</div>' +
         rowsHtml +
@@ -3323,20 +3497,28 @@
     return '<div class="hub-underlay" aria-hidden="true">' + renderHome() + '</div>' +
       '<div id="drawer-backdrop" class="drawer-backdrop" role="button" aria-label="Close exercise drawer"></div>' +
       '<div id="drawer-container" class="drawer-container" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
-        '<div class="drawer-header">' +
+        '<div class="drawer-header textured-surface">' +
           '<div class="drawer-title-group">' +
             '<span id="drawer-tag" class="drawer-tag">' + esc(tag) + '</span>' +
             '<h2 id="drawer-title" class="drawer-header-title">' + esc(title) + '</h2>' +
           '</div>' +
           '<div class="drawer-header-actions">' +
-            '<button id="drawer-close-btn" class="drawer-close-btn" type="button" aria-label="Close exercise drawer">' +
-              '<span>✕ Close Hub</span>' +
-              '<kbd class="drawer-close-kbd">ESC</kbd>' +
+            '<button id="drawer-close-btn" class="drawer-close-btn" type="button" title="Close drawer (Esc)" aria-label="Close exercise drawer">' +
+              '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
             '</button>' +
           '</div>' +
         '</div>' +
         '<div class="drawer-body" id="drawer-body">' +
           drawerContent +
+        '</div>' +
+        '<div class="drawer-footer textured-surface">' +
+          '<button id="drawer-footer-close-btn" class="drawer-footer-close-btn" type="button" aria-label="Close exercise drawer">' +
+            '<span>Close Drawer</span>' +
+            '<kbd class="drawer-close-kbd">Esc</kbd>' +
+          '</button>' +
+          '<a class="enac-footer-link" href="https://e-campus.enac.fr" target="_blank" rel="noopener noreferrer" title="ENAC e-Campus">' +
+            '<img src="assets/enac_logo_white.png" alt="ENAC" class="enac-footer-logo">' +
+          '</a>' +
         '</div>' +
       '</div>';
   }
@@ -3350,6 +3532,8 @@
     };
     var cb = document.getElementById('drawer-close-btn');
     if (cb) cb.onclick = closeDrawer;
+    var fcb = document.getElementById('drawer-footer-close-btn');
+    if (fcb) fcb.onclick = closeDrawer;
     var bd = document.getElementById('drawer-backdrop');
     if (bd) bd.onclick = closeDrawer;
   }
@@ -3749,6 +3933,31 @@
       }
     }
   });
+
+  window.toggleDeckFullScreen = function() {
+    var doc = document;
+    var docEl = doc.documentElement;
+    if (!docEl) return;
+    var isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
+    if (!isFs) {
+      var req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+      if (req) try { req.call(docEl); } catch (e) {}
+    } else {
+      var exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+      if (exit) try { exit.call(doc); } catch (e) {}
+    }
+  };
+  function syncDeckFullscreenIcon() {
+    var expandIcon = document.getElementById('deck-fs-icon-expand');
+    var compressIcon = document.getElementById('deck-fs-icon-compress');
+    var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if (expandIcon) expandIcon.classList.toggle('hidden', isFs);
+    if (compressIcon) compressIcon.classList.toggle('hidden', !isFs);
+  }
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('fullscreenchange', syncDeckFullscreenIcon);
+    document.addEventListener('webkitfullscreenchange', syncDeckFullscreenIcon);
+  }
 
   restoreProgress();
   render();
